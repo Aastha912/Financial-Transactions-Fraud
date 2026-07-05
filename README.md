@@ -1,75 +1,69 @@
-## Project Overview
-This project demonstrates an end-to-end **Machine Learning classification workflow**, starting from raw data to model evaluation and comparison.  
-It is designed to showcase practical understanding of **data preprocessing, exploratory data analysis (EDA), feature engineering, handling class imbalance, model training, and performance evaluation**.
+# Financial Transaction Fraud Detection
 
-The notebook is suitable for beginners and intermediate learners who want to understand how a real-world ML pipeline is built.
-## Objectives
-- Clean and preprocess raw data
-- Perform Exploratory Data Analysis (EDA)
-- Prepare features and target variables
-- Handle class imbalance effectively
-- Train and compare multiple classification models
-- Evaluate models using appropriate performance metrics
-- Draw meaningful insights from results
+End-to-end machine learning pipeline that classifies financial transactions as fraudulent or legitimate, handling severe class imbalance with SMOTE and comparing multiple classifiers on recall/precision trade-offs.
 
-## Project Structure
+## Why this project
 
-## Tools & Technologies Used
-- **Programming Language:** Python  
-- **Libraries:**
-  - pandas
-  - numpy
-  - matplotlib
-  - seaborn
-  - scikit-learn
-  - imbalanced-learn (SMOTE)
+Fraud detection is a classic imbalanced-classification problem — fraud might be <[X]% of transactions, so accuracy alone is meaningless. This project focuses on getting the **evaluation metrics right** (precision/recall/ROC-AUC instead of accuracy) and demonstrates the impact of imbalance-handling techniques on model performance.
 
-## Machine Learning Workflow
+## Results
 
-### Data Loading
-- Dataset loaded using `pandas`
-- Initial inspection of shape, columns, and data types
+| Model | Precision (Fraud) | Recall (Fraud) | F1 (Fraud) | ROC-AUC |
+|---|---|---|---|---|
+| Logistic Regression | [0.xx] | [0.xx] | [0.xx] | [0.xx] |
+| Decision Tree | [0.xx] | [0.xx] | [0.xx] | [0.xx] |
 
-### Data Cleaning & Preprocessing
-- Handling missing values
-- Encoding categorical variables
-- Feature scaling using `StandardScaler`
-- Removing unnecessary or redundant columns
+**Best model:** [Model name] — chosen because [reason, e.g. "highest recall on the fraud class, which matters more than precision here since missed fraud is costlier than a false alarm"].
 
-### Exploratory Data Analysis (EDA)
-- Distribution analysis
-- Class imbalance visualization
-- Correlation analysis
-- Insights extracted using plots and statistics
+Applying SMOTE improved recall on the minority (fraud) class from **[X]%% to [Y]%%**, at the cost of a **[Z]%%** drop in precision.
 
-### Feature Engineering
-- Selection of relevant features
-- Creation of a binary target variable
-- Separation of features (`X`) and target (`y`)
+![Confusion Matrix](assets/confusion_matrix.png)
 
-### Train-Test Split
-- Dataset split into training and testing sets
-- Stratified split to preserve class distribution
+## Dataset
 
-### Handling Class Imbalance
-- Applied **SMOTE (Synthetic Minority Over-sampling Technique)**
-- Improved model learning for minority class
+- Source: [dataset name/link, e.g. Kaggle Credit Card Fraud Detection dataset]
+- Size: [X] transactions, [Y] features
+- Class distribution: [X]%% fraud vs [Y]%% legitimate
 
-### Model Training
-Trained and compared multiple classification models:
-- Logistic Regression
-- Decision Tree Classifier
+## Pipeline
 
-### Model Evaluation
-Models evaluated using:
-- Confusion Matrix
-- Classification Report (Precision, Recall, F1-score)
-- ROC-AUC Score
+1. **Data cleaning** — handled missing values, encoded categorical variables, scaled features with `StandardScaler`
+2. **EDA** — analyzed class distribution, feature correlations, transaction patterns
+3. **Feature engineering** — selected relevant features, built binary target variable
+4. **Train/test split** — stratified split to preserve class ratio
+5. **Class imbalance handling** — applied SMOTE to oversample the minority class on the training set only (to avoid data leakage)
+6. **Model training** — Logistic Regression, Decision Tree
+7. **Evaluation** — confusion matrix, classification report, ROC-AUC
 
-## Results & Insights
-- Comparison of model performance
-- Analysis of trade-offs between precision and recall
-- Identification of the best-performing model based on evaluation metrics
-- Discussion on how class imbalance impacts model performance
+## Tech stack
 
+Python · pandas · numpy · scikit-learn · imbalanced-learn (SMOTE) · matplotlib · seaborn
 
+## Project structure
+
+```
+Financial-Transactions-Fraud/
+├── Financial-Transactions-Fraud.ipynb   # Full analysis and modeling
+├── requirements.txt                      # Dependencies
+├── assets/                               # Charts/screenshots referenced in this README
+└── README.md
+```
+
+## How to run
+
+```bash
+git clone https://github.com/Aastha912/Financial-Transactions-Fraud.git
+cd Financial-Transactions-Fraud
+pip install -r requirements.txt
+jupyter notebook Financial-Transactions-Fraud.ipynb
+```
+
+## What I'd improve next
+
+- Try XGBoost/Random Forest for comparison against the linear/tree baselines
+- Cost-sensitive learning instead of SMOTE, since fraud costs aren't symmetric
+- Feature importance analysis to explain what actually flags a transaction
+
+## Author
+
+Aastha ([GitHub](https://github.com/Aastha912))
