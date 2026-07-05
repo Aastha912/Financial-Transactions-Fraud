@@ -17,7 +17,6 @@ Fraud detection is a classic imbalanced-classification problem — fraud might b
 
 Applying SMOTE improved recall on the minority (fraud) class from **[X]%% to [Y]%%**, at the cost of a **[Z]%%** drop in precision.
 
-![Confusion Matrix](assets/confusion_matrix.png)
 
 ## Dataset
 
